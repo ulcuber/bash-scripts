@@ -1,0 +1,22 @@
+#!/bin/bash
+
+WALLPAPERS_DIR="$HOME/storage/Videos/video-wallpapers"
+OPT_DIR="$WALLPAPERS_DIR/optimized"
+
+mkdir -p "$OPT_DIR"
+
+for video in "$WALLPAPERS_DIR"/*.{mp4,mkv,webm}; do
+    [ -f "$video" ] || continue
+    basename=$(basename "$video")
+    echo "Optimizing: $basename"
+
+    ffmpeg -i "$video" \
+        -vf "scale=1920:1080, fps=30" \
+        -c:v libx265 -preset slower -crf 18 \
+        -pix_fmt yuv420p10le \
+        -c:a copy \
+        "$OPT_DIR/$basename" \
+        -y
+done
+
+echo "Done! Use optimized videos from: $OPT_DIR"
