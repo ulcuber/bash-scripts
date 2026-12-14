@@ -1,0 +1,12 @@
+#!/bin/bash
+
+if [[ -f .env ]]; then
+    DB_DATABASE=$(grep --perl-regexp --only-matching '(?<=^DB_DATABASE=).*' .env | sed -e 's/^"//' -e 's/"$//')
+fi
+if [[ -z $DB_DATABASE ]]; then
+    echo "Cannot find .env with DB_DATABASE in $(pwd)"
+    echo "Go to project dir"
+    exit
+fi
+
+psql -d "$DB_DATABASE" --pset=pager=off
