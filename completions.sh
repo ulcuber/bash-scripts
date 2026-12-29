@@ -25,6 +25,10 @@ _nested_completions() {
 # complete -F _simple_completions name
 # complete -F _nested_completions name
 
+_completion_loader ssh
+complete -F _comp_cmd_ssh ssh-termux-notification
+complete -F _comp_cmd_ssh ssh-termux-notification-list
+
 # Suggest files and directories just like 'ls'
 # complete -A file name
 
