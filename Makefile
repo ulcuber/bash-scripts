@@ -1,9 +1,19 @@
 .PHONY: status install init
 
-PRODUCT_NAME := $(shell cat /sys/class/dmi/id/product_name 2>/dev/null |\
-				tr '[:upper:]' '[:lower:]' |\
-				sed 's/ /-/g')
-OS=$(shell grep -Po "(?<=^ID=)'?\w+" /etc/os-release | tr -d "'")
+PRODUCT_NAME := $(shell \
+	if [ -r /sys/class/dmi/id/product_name ]; then\
+		cat /sys/class/dmi/id/product_name 2>/dev/null |\
+		tr '[:upper:]' '[:lower:]' |\
+		sed 's/ /-/g'; \
+	else\
+		uname -m; \
+	fi)
+OS=$(shell \
+	if [ -r /etc/os-release ]; then\
+		grep -Po "(?<=^ID=)'?\w+" /etc/os-release | tr -d "'"; \
+	else\
+		uname -o | tr '[:upper:]' '[:lower:]'; \
+	fi)
 
 SCRIPT_DIR := $(shell pwd)
 HARDWARE_DIR := $(SCRIPT_DIR)/hardware/$(PRODUCT_NAME)

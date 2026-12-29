@@ -1,0 +1,37 @@
+#!/bin/bash
+
+# Morse code table (simplified)
+declare -A MORSE=(
+  [a]=".-"   [b]="-..." [c]="-.-." [d]="-.."  [e]="."
+  [f]="..-." [g]="--."  [h]="...." [i]=".."   [j]=".---"
+  [k]="-.-"  [l]=".-.." [m]="--"   [n]="-."   [o]="---"
+  [p]=".--." [q]="--.-" [r]=".-."  [s]="..."  [t]="-"
+  [u]="..-"  [v]="...-" [w]=".--"  [x]="-..-" [y]="-.--"
+  [z]="--.."
+)
+
+# Duration (milliseconds)
+DOT=100
+DASH=400
+GAP=200      # Interval between dots/dashes
+LETTER_GAP=600  # Interval between letters
+
+text="${1:-sos}"
+text=$(echo "$text" | tr '[:upper:]' '[:lower:]')
+
+for ((i=0; i<${#text}; i++)); do
+  char="${text:$i:1}"
+  code="${MORSE[$char]}"
+  [ -z "$code" ] && continue
+
+  for ((j=0; j<${#code}; j++)); do
+    symbol="${code:$j:1}"
+    if [ "$symbol" = "." ]; then
+      termux-vibrate -d $DOT
+    else
+      termux-vibrate -d $DASH
+    fi
+    sleep 0.$(printf "%03d" $GAP)
+  done
+  sleep 0.$(printf "%03d" $LETTER_GAP)
+done

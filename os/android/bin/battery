@@ -1,0 +1,4 @@
+#!/bin/bash
+
+echo "$(termux-battery-status | jq '.percentage')%"
+
