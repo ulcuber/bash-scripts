@@ -1,0 +1,7 @@
+#!/bin/bash
+
+ssh "$@" 'termux-notification-list' | jq -r '
+  sort_by(.when)
+  | .[]
+  | "\(.title) \(.when)\n  \(.content)"
+'
